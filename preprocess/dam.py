@@ -9,7 +9,21 @@ from tqdm import tqdm
 
 from .seg_info import seginfo_constructor, gen_vehicle_num
 from .utils import load_paths, load_edges
-from microdict import mdict
+try:
+    from microdict import mdict
+except ImportError:
+    # Windows / Python >= 3.10 fallback: microdict only ships wheels up to cp39.
+    # At the scale used here a pure-Python sparse row/col map is sufficient.
+    class _MDict(dict):
+        def __missing__(self, key):
+            return None
+
+    class _MDictFactory:
+        @staticmethod
+        def create(dtype=None):
+            return _MDict()
+
+    mdict = _MDictFactory()
 import geopandas as gpd
 
 
