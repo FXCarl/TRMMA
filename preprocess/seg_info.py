@@ -1,6 +1,7 @@
 import os
 import pickle
 
+import networkx as nx
 import math
 from ast import literal_eval
 from time import time
