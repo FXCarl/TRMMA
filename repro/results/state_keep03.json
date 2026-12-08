@@ -1,0 +1,68 @@
+{
+  "data": {
+    "dir": "D:\\fxcar\\Documents\\TRMMA\\data\\porto5",
+    "n_train": 6000,
+    "n_valid": 800,
+    "n_test": 800,
+    "seed": 42,
+    "spacing": 160.0,
+    "seconds": 6.1
+  },
+  "prepare": {
+    "seconds": 45.2,
+    "low_cate": 1,
+    "reuse_from": "data\\porto5"
+  },
+  "mma": {
+    "dir": "D:\\fxcar\\Documents\\TRMMA\\model\\TRMMA\\porto5\\MMA_porto5_keep-ratio_0.3_20261208_163542",
+    "epochs": 20,
+    "batch_size": 256,
+    "seconds": 411.5,
+    "infer_seconds": 6.8,
+    "metrics_recall_precision_f1_acc": [
+      0.9341777286235007,
+      0.9389724288976418,
+      0.9361822334118668,
+      0.9319898990167471
+    ]
+  },
+  "trmma": {
+    "dir": "D:\\fxcar\\Documents\\TRMMA\\model\\TRMMA\\porto5\\TR_porto5_keep-ratio_0.3_20261208_164242",
+    "epochs": 35,
+    "batch_size": 128,
+    "seconds": 540.9,
+    "infer_seconds": 13.4,
+    "metrics_recall_precision_f1_acc_mae_rmse": [
+      0.770141829927486,
+      0.830631602369565,
+      0.7971695307457979,
+      0.7037480569185687,
+      69.76925554405682,
+      124.46117378564577
+    ]
+  },
+  "trmma_infer": {
+    "gps2seg_da": {
+      "seconds": 13.4,
+      "metrics_recall_precision_f1_acc_mae_rmse": [
+        0.770141829927486,
+        0.830631602369565,
+        0.7971695307457979,
+        0.7037480569185687,
+        69.76925554405682,
+        124.46117378564577
+      ]
+    }
+  },
+  "baseline": {
+    "seconds": 4.5,
+    "metrics_recall_precision_f1_acc_mae_rmse": [
+      0.526275,
+      0.542679,
+      0.53168,
+      0.462169,
+      98.64027,
+      147.358758
+    ]
+  }
+}
