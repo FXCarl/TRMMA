@@ -160,3 +160,19 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# --- TRMMA local reproduction (added) ---
+# 本地产物不入库：数据集、训练权重、离线 wheel、可再生的 pkl
+data/
+model/
+_wheels/
+*.pkl
+repro/results/_previous_run/
+# 保留复现实验日志作为证据（覆盖上面的 *.log 规则）
+!repro/logs/
+!repro/logs/**
+# 只保留本轮 core01 / keep03 的实验日志（根目录旧日志属前一次中断实验）
+/repro/logs/*.log
+!/repro/logs/core01_driver.log
+!/repro/logs/keep03_driver.log
+!/repro/logs/core01_ablate.log
