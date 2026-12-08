@@ -182,7 +182,7 @@ def main():
         print('testing dataset shape: ' + str(len(test_dataset)))
         logging.info('testing dataset shape: ' + str(len(test_dataset)))
 
-        test_iterator = DataLoader(test_dataset, batch_size=args.batch_size, shuffle=False, collate_fn=lambda x: collate_fn_test(x), num_workers=8, pin_memory=True)
+        test_iterator = DataLoader(test_dataset, batch_size=args.batch_size, shuffle=False, collate_fn=lambda x: collate_fn_test(x), num_workers=opts.num_worker, pin_memory=True)
 
         model = torch.load(os.path.join(model_save_path, 'val-best-model.pt'), map_location=device)
         print('==> Model Loaded')
