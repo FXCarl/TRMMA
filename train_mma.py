@@ -124,7 +124,7 @@ def infer(model, iterator, device):
             results = get_results(output_tmp, trg_rids, src_lengths)
             data.extend(results)
 
-            if (i + 1) % (len(iterator) // 10) == 0:
+            if len(iterator) >= 10 and (i + 1) % (len(iterator) // 10) == 0:
                 print("==> Test: {}".format((i + 1) // (len(iterator) // 10)))
 
     return data
@@ -274,7 +274,7 @@ def main():
         logging.info('validation dataset shape: ' + str(len(valid_dataset)))
 
         train_iterator = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, collate_fn=lambda x: collate_fn(x), num_workers=opts.num_worker, pin_memory=False)
-        valid_iterator = DataLoader(valid_dataset, batch_size=args.batch_size, shuffle=False, collate_fn=lambda x: collate_fn(x), num_workers=8, pin_memory=False)
+        valid_iterator = DataLoader(valid_dataset, batch_size=args.batch_size, shuffle=False, collate_fn=lambda x: collate_fn(x), num_workers=opts.num_worker, pin_memory=False)
 
         model = GPS2Seg(args).to(device)
 
@@ -338,7 +338,7 @@ def main():
         print('testing dataset shape: ' + str(len(test_dataset)))
         logging.info('testing dataset shape: ' + str(len(test_dataset)))
 
-        test_iterator = DataLoader(test_dataset, batch_size=args.batch_size, shuffle=False, collate_fn=lambda x: collate_fn(x), num_workers=8, pin_memory=True)
+        test_iterator = DataLoader(test_dataset, batch_size=args.batch_size, shuffle=False, collate_fn=lambda x: collate_fn(x), num_workers=opts.num_worker, pin_memory=True)
 
         model = torch.load(os.path.join(model_save_path, 'val-best-model.pt'), map_location=device)
         print('==> Model Loaded')
