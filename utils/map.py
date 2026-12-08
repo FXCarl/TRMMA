@@ -50,6 +50,10 @@ class RoadNetworkMap:
 
         for line in edgeFile.readlines():
             item_list = line.strip().split()
+            if len(item_list) < 4:
+                # Windows text-mode CSV writers may leave empty lines
+                # (csv.writer emits \r\n, text mode then adds another \r).
+                continue
             a = int(item_list[1])
             b = int(item_list[2])
             self.edgeNode.append((a, b))
@@ -150,6 +154,8 @@ class RoadNetworkMap:
         wayFile = open(os.path.join(dir, 'wayTypeOSM.txt'))
         for line in wayFile.readlines():
             item_list = line.strip().split()
+            if len(item_list) < 2:
+                continue
             roadId = int(item_list[0])
             wayId = int(item_list[-1])
             self.wayType[roadId] = wayId
@@ -524,6 +530,10 @@ class RoadNetworkMapFull:
 
         for line in edgeFile.readlines():
             item_list = line.strip().split()
+            if len(item_list) < 4:
+                # Windows text-mode CSV writers may leave empty lines
+                # (csv.writer emits \r\n, text mode then adds another \r).
+                continue
             a = int(item_list[1])
             b = int(item_list[2])
             self.edgeNode.append((a, b))
@@ -632,6 +642,8 @@ class RoadNetworkMapFull:
         wayFile = open(os.path.join(dir, 'wayTypeOSM.txt'))
         for line in wayFile.readlines():
             item_list = line.strip().split()
+            if len(item_list) < 2:
+                continue
             roadId = int(item_list[0])
             wayId = int(item_list[-1])
             self.wayType[roadId] = wayId
